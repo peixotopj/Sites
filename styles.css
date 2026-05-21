@@ -1,0 +1,253 @@
+/* RESET DO SITE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE DO SITE: BRANCO POR PADRÃO */
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    perspective: 1000px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* CONEXÃO DO TÚNEL PSICODÉLICO (DESLIGADO POR PADRÃO) */
+body::before {
+    content: "";
+    position: fixed;
+    top: -40%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-radial-gradient(
+        circle at center,
+        #ff0000 0px,
+        #ff7f00 8px,
+        #ffff00 16px,
+        #00ff00 24px,
+        #00ffff 32px,
+        #0000ff 40px,
+        #8b00ff 48px,
+        #ff00ff 56px,
+        #ff0000 64px
+    );
+    background-size: 100px 100px;
+    background-position: center;
+    filter: saturate(450%) contrast(200%);
+    transform: rotateX(20deg) translateZ(0px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* QUANDO O BOTÃO É CLICADO, ESSA CLASSE ACENDE O TÚNEL */
+body.bg-active::before {
+    opacity: 1;
+    animation: 
+        pureTunnelZoom 0.7s linear infinite,
+        rainbowShift 1s linear infinite;
+}
+
+body.bg-active {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+@keyframes pureTunnelZoom {
+    0% { background-size: 100px 100px; }
+    100% { background-size: 200px 200px; }
+}
+
+@keyframes rainbowShift {
+    0% { filter: saturate(450%) contrast(200%) hue-rotate(0deg); }
+    100% { filter: saturate(450%) contrast(200%) hue-rotate(360deg); }
+}
+
+/* NAVBAR ADAPTÁVEL */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: rgba(240, 240, 240, 0.8); 
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.bg-active .navbar {
+    background-color: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+body.bg-active .logo {
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 6px;
+}
+
+/* BOTÕES DA NAVBAR (TRANSPARENTES) */
+.nav-links a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.75rem; 
+    font-weight: bold;
+    padding: 4px 8px; 
+    border-radius: 6px; 
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.bg-active .nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ESTILO DO BOTÃO DE LIGA/DESLIGA */
+.toggle-btn {
+    color: #1a1a1a;
+    background-color: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.bg-active .toggle-btn {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body.bg-active .toggle-btn:hover {
+    background-color: #ff0055;
+    border-color: #ff0055;
+    box-shadow: 0 0 8px #ff0055;
+}
+
+/* TEXTO DE INTRODUÇÃO */
+.intro {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.intro h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+body.bg-active .intro h1 {
+    text-shadow: 3px 3px 0px #000, -3px -3px 0px #000, 0px 0px 20px #000;
+}
+
+body.bg-active .intro p {
+    text-shadow: 2px 2px 0px #000, -2px -2px 0px #000;
+}
+
+/* GALERIA (BORDAS ARREDONDADAS EM 12PX) */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.project {
+    background-color: #f5f5f7; 
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px; /* Bordas arredondadas mantidas */
+    padding: 30px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+body.bg-active .project {
+    background-color: rgba(0, 0, 0, 0.88); 
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 0 4px #000;
+}
+
+.project:hover {
+    transform: scale(1.03);
+}
+
+/* FOOTER */
+footer {
+    margin-top: auto;
+    padding: 15px;
+    text-align: center;
+    background-color: #f5f5f7;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.bg-active footer {
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: none;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 15px;
+}
+
+.social-links a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+/* RESPONSIVIDADE ORIGINAL MANTIDA */
+@media (min-width: 600px) {
+    .navbar { justify-content: space-around; }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .navbar { justify-content: flex-start; gap: 20px; }
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+}

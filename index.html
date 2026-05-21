@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreativeDesign</title>
+    <style>
+        /* RESET DO SITE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* BASE DO SITE: FIXADO NO MODO ESCURO ATRÁS DO TÚNEL */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* O TÚNEL HIPNÓTICO FIXO E DIRETO (SEM BOTÃO) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -40%;
+            left: -40%;
+            width: 180%;
+            height: 180%;
+            z-index: -1;
+            pointer-events: none;
+            background-image: repeating-radial-gradient(
+                circle at center,
+                #ff0000 0px,
+                #ff7f00 8px,
+                #ffff00 16px,
+                #00ff00 24px,
+                #00ffff 32px,
+                #0000ff 40px,
+                #8b00ff 48px,
+                #ff00ff 56px,
+                #ff0000 64px
+            );
+            background-size: 100px 100px;
+            background-position: center;
+            filter: saturate(450%) contrast(200%);
+            transform: rotateX(20deg) translateZ(0px);
+            animation: 
+                pureTunnelZoom 0.7s linear infinite,
+                rainbowShift 1s linear infinite;
+        }
+
+        /* ANIMAÇÃO DAS ONDAS SE EXPANDINDO EM LINHA RETA */
+        @keyframes pureTunnelZoom {
+            0% { background-size: 100px 100px; }
+            100% { background-size: 200px 200px; }
+        }
+
+        /* ANIMAÇÃO DA MUDANÇA RÁPIDA DE CORES DO ARCO-ÍRIS */
+        @keyframes rainbowShift {
+            0% { filter: saturate(450%) contrast(200%) hue-rotate(0deg); }
+            100% { filter: saturate(450%) contrast(200%) hue-rotate(360deg); }
+        }
+
+        /* NAVBAR COMPACTA E ESCURA */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 6px;
+        }
+
+        /* BOTÕES DA NAVBAR 100% TRANSPARENTES */
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.75rem; 
+            font-weight: bold;
+            padding: 4px 8px; 
+            border-radius: 6px; 
+            background-color: transparent; /* Transparente */
+            transition: background-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* TEXTO DE INTRODUÇÃO COM SOMBRA PARA LEITURA */
+        .intro {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .intro h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px #000, -3px -3px 0px #000, 0px 0px 20px #000;
+        }
+
+        .intro p {
+            font-weight: bold;
+            text-shadow: 2px 2px 0px #000, -2px -2px 0px #000;
+        }
+
+        /* GALERIA COM BORDAS ARREDONDADAS EM 12PX */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .project {
+            background-color: rgba(0, 0, 0, 0.88); 
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px; /* Bordas arredondadas exigidas */
+            padding: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 0 4px #000;
+            transition: transform 0.2s ease;
+        }
+
+        .project:hover {
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            padding: 15px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-shadow: 0 0 4px #000;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        /* RESPONSIVIDADE ORIGINAL */
+        @media (min-width: 600px) {
+            .navbar { justify-content: space-around; }
+            .gallery { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .navbar { justify-content: flex-start; gap: 20px; }
+            .gallery { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">CreativeDesign</a>
+            <ul class="nav-links">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Portfólio</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h1>Bem-vindo à CreativeDesign</h1>
+            <p>Nós criamos designs inovadores para impulsionar sua marca.</p>
+        </section>
+
+        <section class="gallery">
+            <div class="project">Projeto 1</div>
+            <div class="project">Projeto 2</div>
+            <div class="project">Projeto 3</div>
+            <div class="project">Projeto 4</div>
+        </section>
+    </main>
+
+    <footer>
+        <ul class="social-links">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>
